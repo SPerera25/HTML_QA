@@ -1,0 +1,96 @@
+<!-- Q2. Create a Student Registration Form using HTML and JavaScript. 
+The form must contain at least five fields: 
+
+1. Student Name  
+2. Student ID  
+3. Email  
+4. Telephone Number  
+5. Age  
+6. Course  
+
+    Requirements 
+a. Create the form with at least six input fields. 
+b. Use JavaScript to validate the form when the Submit button is clicked. 
+c. The following validations must be implemented: 
+    a. Student Name must not be empty.  
+    b. Student ID must not be empty.  
+    c. Email must contain a valid email format.  
+    d. Telephone number must contain only numbers and have an appropriate length.  
+    e. Age must be between 18 and 60.  
+    f. A course must be selected.  
+d. Display appropriate error messages when validation fails. 
+e. Display a successful message when all fields are valid.      -->
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Student Registration Form</title>
+    </head>
+    <body>
+        <form onsubmit="return validForm()">
+
+            Student Name:
+            <input type="text" id="name"><br><br>
+
+            Student ID:
+            <input type="text" id="id"><br><br>
+
+            Email:
+            <input type="text" id="email"><br><br>
+
+            Telephone Number:
+            <input type="text" id="phone"><br><br>
+
+            Age:
+            <input type="text" id="age"><br><br>
+
+            Course:
+            <select id="course">
+                <option value="">Select Course</option>
+                <option>CS</option>
+                <option>PS</option>
+                <option>IT</option>
+            </select><br><br>
+
+            <input type="submit" id="submit"><br><br>
+        </form>
+        <script>
+            function validForm(){
+                let name = document.getElementById("name").value;
+                let id = document.getElementById("id").value;
+                let email = document.getElementById("email").value;
+                let phone = document.getElementById("phone").value;
+                let age = document.getElementById("age").value; 
+                let course = document.getElementById("course").value;
+
+                if(name==""){
+                    alert("Enter name!");
+                    return false;
+                }
+                if(id==""){
+                    alert("Enter ID!");
+                    return false;
+                }
+                if(email.indexOf("@")==-1){
+                    alert("Invalide email!");
+                    return false;
+                }
+                if(isNaN(phone) || phone.length != 10){
+                    alert("Invalide phone number!");
+                    return false;
+                }
+                if(age<18 || age>60){
+                    alert("Invalid age!");
+                    return false;
+                }
+                if(course==""){
+                    alert("Select a course!");
+                    return false;
+                }
+
+                alert("Registered successfully!");
+                return true;
+            }
+        </script>
+    </body>
+</html>
