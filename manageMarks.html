@@ -1,0 +1,54 @@
+<!-- Q1. Develop a JavaScript program to manage the marks of 10 students. 
+The program should: 
+
+1. Create an array containing the marks of 10 students. (5 marks)  
+2. Use a loop to display all student marks. (5 marks)  
+3. Create a JavaScript function named calculateAverage() to calculate and return the 
+average mark. (5 marks)  
+4. Use another loop to determine the highest mark and lowest mark. (5 marks)  
+5. Display the following results on a web page:  
+            o All student marks  
+            o Average mark  
+            o Highest mark  
+            o Lowest mark    -->
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Manage the student marks</title>
+    </head>
+    <body>
+        <script>
+            let arr = [10,20,30,40,50,60,70,80,90,100];
+
+            document.write("All student marks ");
+            for(let i=0; i<arr.length; i++){
+                document.write(arr[i]+" ");
+            } 
+
+            function calculateAverage(){
+                let sum =0;
+                for(let i=0; i<arr.length;i++){
+                    sum += arr[i];   
+                }
+                return sum/arr.length;
+            }
+            document.write("<br>Average mark "+calculateAverage());
+
+            let highest = arr[0];
+            let lowest = arr[0];
+            for(let i=0; i<arr.length; i++){
+                if(arr[i]>highest){
+                    highest = arr[i];
+                }
+                if(arr[i]<lowest){
+                    lowest = arr[i];
+                }
+            }
+            document.write("<br>Highest mark "+highest);
+            document.write("<br>Lowest mark "+lowest);
+
+        </script>
+
+    </body>
+</html>
